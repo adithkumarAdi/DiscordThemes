@@ -1,55 +1,57 @@
 /**
- * @name Nahida Dendro Sky (Clear Dark Mode)
+ * @name Nahida Dendro Sky
  * @author Niksith
- * @description Bright sky-blue and sage-emerald Nahida theme tuned for Discord Dark Mode
- * @version 2.1.0
+ * @description Sky-blue, dark slate-grey, and silver Nahida theme with 80% transparent glass panels
+ * @version 1.3.0
  */
 
 @import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap");
 
 /* =====================================
-   PALETTE & VARIABLES
+   NAHIDA DARK SLATE-GREY PALETTE
 ===================================== */
 
 :root,
 .theme-dark {
-    /* IMPORTANT: Paste a permanent image link here (Wallhaven, Imgur, GitHub, etc. — avoid discordapp.com links as they expire) */
-    --nh-wallpaper: url("https://w.wallhaven.cc/full/vp/wallhaven-vp3qkl.png");
+    --nh-wallpaper: url("https://cdn.discordapp.com/attachments/1349799039180210259/1579503946819571763/wallhaven-vp3qkl_1920x1200.png?ex=6b18132e&is=6b16c1ae&hm=76063b142031372ceda19866fe1a71d30ed7fc5e94fd49abfd954616efbc5638&");
 
-    --nh-silver: #e6eefc;
-    --nh-silver-bright: #ffffff;
-    --nh-grey-border: rgba(255, 255, 255, 0.35);
-    --nh-grey-glow: rgba(220, 235, 255, 0.35);
-    --nh-sage: rgba(58, 138, 98, 0.90);
-    --nh-sage-hover: rgba(72, 160, 116, 0.98);
+    /* Darker Slate-Grey shades sampled from the wallpaper shadows */
+    --nh-slate-dark: #1e2936;
+    --nh-slate-mid: #2b3a4d;
+    --nh-slate-btn: rgba(34, 46, 62, 0.90);
+    --nh-slate-btn-hover: rgba(46, 62, 82, 0.96);
+    
+    --nh-silver: #dce3f0;
+    --nh-silver-bright: #f2f6fc;
+    --nh-grey-border: rgba(185, 200, 222, 0.45);
+    --nh-grey-glow: rgba(30, 41, 54, 0.45);
     --nh-text: #ffffff;
 
-    /* Ultra-light tint (12% - 22% opacity) so the bright wallpaper shows clearly */
-    --background-primary: transparent;
-    --background-secondary: rgba(15, 30, 50, 0.22);
-    --background-secondary-alt: rgba(15, 30, 50, 0.28);
-    --background-tertiary: rgba(10, 22, 38, 0.25);
+    /* 80% Transparent / 20% Opaque Deep Sky-Slate Tint */
+    --background-primary: rgba(10, 24, 42, 0.22);
+    --background-secondary: rgba(12, 28, 50, 0.24);
+    --background-secondary-alt: rgba(14, 34, 58, 0.28);
+    --background-tertiary: rgba(8, 20, 36, 0.25);
 
-    --background-base-lowest: transparent;
-    --background-base-lower: transparent;
-    --background-base-low: rgba(15, 30, 50, 0.22);
-    --background-base: rgba(15, 30, 50, 0.22);
-    --background-surface-high: rgba(15, 30, 50, 0.30);
-    --background-surface-higher: rgba(15, 30, 50, 0.38);
-    --channeltextarea-background: rgba(15, 30, 50, 0.45);
+    --background-base-lowest: rgba(10, 24, 42, 0.22);
+    --background-base-lower: rgba(10, 24, 42, 0.22);
+    --background-base-low: rgba(12, 28, 50, 0.24);
+    --background-base: rgba(12, 28, 50, 0.24);
+    --background-surface-high: rgba(14, 34, 58, 0.28);
+    --background-surface-higher: rgba(14, 34, 58, 0.34);
 
     --text-normal: #ffffff;
-    --text-muted: #e6eefc;
+    --text-muted: #dce6f7;
     --header-primary: #ffffff;
-    --header-secondary: #eef4ff;
+    --header-secondary: #e2e8f2;
 
-    --brand-experiment: #3a8a62 !important;
-    --brand-experiment-560: #4ca377 !important;
-    --brand-experiment-600: #2e7652 !important;
+    --brand-experiment: #364961;
+    --brand-experiment-560: #465e7d;
+    --brand-experiment-600: #29384a;
 }
 
 /* =====================================
-   WALLPAPER (NO STACKED OVERLAYS)
+   WALLPAPER
 ===================================== */
 
 html,
@@ -60,7 +62,7 @@ body {
 }
 
 body {
-    background-color: #7cc0f5 !important;
+    background-color: #6cb4ee !important;
     background-image: var(--nh-wallpaper) !important;
     background-size: cover !important;
     background-position: right center !important;
@@ -68,7 +70,6 @@ body {
     background-attachment: fixed !important;
 }
 
-/* Strip backgrounds from wrapper layers so they don't stack and hide the wallpaper */
 #app-mount,
 [class*="appMount_"],
 [class*="app_"],
@@ -77,8 +78,6 @@ body {
 [class*="layer_"],
 [class*="container_"],
 [class*="base_"],
-[class*="content_"],
-[class*="chat_"],
 [class*="callContainer_"],
 [class*="wrapper_"][class*="minimum_"],
 [class*="root_"][class*="idle_"] {
@@ -86,52 +85,50 @@ body {
 }
 
 /* =====================================
-   SINGLE-LAYER GLASS PANELS
+   80% TRANSPARENT GLASS PANELS (0.20 ALPHA)
 ===================================== */
 
-/* Sidebars & Member List: 22% subtle tint so white text stays readable */
+.theme-dark {
+    --background-primary: rgba(10, 24, 42, 0.20);
+    --background-secondary: rgba(12, 28, 50, 0.22);
+    --background-secondary-alt: rgba(14, 34, 58, 0.25);
+    --background-tertiary: rgba(8, 20, 36, 0.22);
+    --channeltextarea-background: rgba(12, 30, 52, 0.38);
+}
+
 [class*="sidebar_"],
 [class*="members_"],
 [class*="privateChannels_"],
+[class*="scroller_"] {
+    background: rgba(10, 24, 42, 0.22) !important;
+}
+
+[class*="chatContent_"] {
+    background: rgba(10, 24, 42, 0.20) !important;
+}
+
+[class*="chat_"],
+[class*="content_"],
 [class*="guilds_"],
 [class*="panels_"],
 [class*="title_"] {
-    background: rgba(12, 26, 44, 0.22) !important;
-}
-
-/* Inner scrollers stay 100% transparent so they don't double-tint the sidebars */
-[class*="scroller_"] {
-    background: transparent !important;
-}
-
-/* Main Chat Area: Very light 12% tint so your bright wallpaper shines through */
-[class*="chatContent_"] {
-    background: rgba(12, 26, 44, 0.12) !important;
+    background: rgba(8, 20, 36, 0.22) !important;
 }
 
 /* =====================================
-   CRISP WHITE TEXT OVER BRIGHT WALLPAPER
+   READABILITY SHADOW OVER SKY BLUE
 ===================================== */
 
 [class*="messageContent_"],
 [class*="username_"],
 [class*="channelName_"],
 [class*="name_"],
-[class*="title_"],
-[class*="membersGroup_"] {
-    color: #ffffff !important;
-    text-shadow: 0 1px 4px rgba(5, 15, 30, 0.90), 0 0 2px rgba(5, 15, 30, 0.75);
-}
-
-[class*="timestamp_"],
-[class*="subtext_"],
-[class*="activityText_"] {
-    color: #eef4ff !important;
-    text-shadow: 0 1px 3px rgba(5, 15, 30, 0.85);
+[class*="title_"] {
+    text-shadow: 0 1px 4px rgba(6, 16, 30, 0.80);
 }
 
 /* =====================================
-   MESSAGE HOVER & HIGHLIGHTS
+   COOL SILVER-GREY MESSAGE HIGHLIGHTS
 ===================================== */
 
 [class*="messageListItem_"] {
@@ -141,85 +138,123 @@ body {
 
 [class*="message_"] {
     border-radius: 10px !important;
-    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 [class*="message_"]:hover {
-    background-color: rgba(15, 32, 54, 0.32) !important;
-    box-shadow: inset 3px 0 0 rgba(255, 255, 255, 0.90);
+    background-color: rgba(14, 34, 58, 0.34) !important;
+    box-shadow:
+        inset 3px 0 0 rgba(220, 227, 240, 0.90),
+        0 0 12px rgba(208, 219, 235, 0.18);
 }
 
 [class*="message_"][data-is-self="true"] {
-    background-color: rgba(255, 255, 255, 0.10) !important;
+    background-color: rgba(197, 206, 240, 0.12) !important;
 }
 
 /* =====================================
-   PROFILE POPOUT GLASSMORPHISM
+   PROFILE GLASSMORPHISM
 ===================================== */
 
 [class*="userPopoutOuter_"],
 [class*="userPopout_"],
 [class*="userProfileModalInner_"] {
-    background: rgba(14, 30, 52, 0.78) !important;
+    background: rgba(18, 28, 42, 0.78) !important;
+
     backdrop-filter: blur(20px) saturate(160%) !important;
     -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+
     border: 1px solid var(--nh-grey-border) !important;
     border-radius: 16px !important;
-    box-shadow: 0 8px 30px rgba(8, 20, 36, 0.45) !important;
+
+    box-shadow:
+        0 8px 30px rgba(8, 20, 36, 0.45),
+        0 0 16px rgba(197, 206, 240, 0.24) !important;
 }
 
 [class*="userPopoutInner_"] {
-    background: rgba(16, 36, 62, 0.35) !important;
+    background: rgba(24, 36, 52, 0.35) !important;
     border-radius: 15px !important;
 }
 
 [class*="userProfileModalInner_"] [class*="overlayBackground_"],
 [class*="userProfileModalInner_"] [class*="section_"] {
-    background-color: rgba(16, 36, 62, 0.40) !important;
+    background-color: rgba(24, 36, 52, 0.40) !important;
 }
 
 /* =====================================
-   SAGE BUTTONS & VOICE CONTROLS
+   UNIFIED DARK SLATE-GREY BUTTONS & ICONS
 ===================================== */
 
+/* Primary Brand/Action Buttons */
 [class*="lookFilled_"][class*="colorBrand_"],
-[class*="lookFilled_"][class*="colorGreen_"],
+[class*="lookFilled_"][class*="colorGreen_"] {
+    background-color: var(--nh-slate-btn) !important;
+    border: 1px solid var(--nh-grey-border) !important;
+    color: var(--nh-silver-bright) !important;
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+[class*="lookFilled_"][class*="colorBrand_"]:hover,
+[class*="lookFilled_"][class*="colorGreen_"]:hover {
+    background-color: var(--nh-slate-btn-hover) !important;
+    box-shadow: 0 0 12px var(--nh-grey-glow) !important;
+}
+
+/* Bottom-Left Voice Pills & Call Controls -> Dark Wallpaper Slate-Grey */
 [class*="lookFilled_"][class*="colorPrimary_"],
 [class*="actionButtons_"] button,
 [class*="button_"][class*="colorPrimary_"],
 [class*="centerButton_"],
 [class*="controlButton_"] > button,
 [class*="buttonSection_"] button {
-    background-color: var(--nh-sage) !important;
+    background-color: var(--nh-slate-btn) !important;
     border: 1px solid var(--nh-grey-border) !important;
-    color: #ffffff !important;
-    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    color: var(--nh-silver-bright) !important;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
-[class*="lookFilled_"][class*="colorBrand_"]:hover,
-[class*="lookFilled_"][class*="colorGreen_"]:hover,
 [class*="lookFilled_"][class*="colorPrimary_"]:hover,
 [class*="actionButtons_"] button:hover,
 [class*="button_"][class*="colorPrimary_"]:hover,
 [class*="centerButton_"]:hover,
 [class*="controlButton_"] > button:hover,
 [class*="buttonSection_"] button:hover {
-    background-color: var(--nh-sage-hover) !important;
-    border-color: #ffffff !important;
+    background-color: var(--nh-slate-btn-hover) !important;
+    border-color: var(--nh-silver-bright) !important;
     box-shadow: 0 0 10px var(--nh-grey-glow) !important;
 }
 
+/* Icons Inside Filled Voice & Action Buttons -> Crisp Light Silver-White for Contrast */
 [class*="actionButtons_"] button svg,
 [class*="lookFilled_"] svg,
 [class*="centerButton_"] svg,
 [class*="controlButton_"] button svg,
 [class*="buttonSection_"] button svg {
-    color: #ffffff !important;
+    color: var(--nh-silver-bright) !important;
+    filter: none !important;
 }
 
+[class*="actionButtons_"] button:hover svg,
+[class*="lookFilled_"]:hover svg,
+[class*="centerButton_"]:hover svg,
+[class*="controlButton_"] button:hover svg,
+[class*="buttonSection_"] button:hover svg {
+    color: #ffffff !important;
+    filter: drop-shadow(0 0 4px rgba(242, 246, 252, 0.65));
+}
+
+/* Disconnect / Leave Call Red Button */
 [class*="colorRed_"],
 [class*="disconnect_"] {
-    background-color: #c93b3b !important;
+    background-color: #b83535 !important;
     border: 1px solid rgba(255, 180, 180, 0.45) !important;
     color: #ffffff !important;
 }
@@ -229,46 +264,75 @@ body {
     color: #ffffff !important;
 }
 
+/* Outlined Buttons */
 [class*="lookOutlined_"] {
     border-color: var(--nh-grey-border) !important;
-    background-color: rgba(12, 28, 50, 0.35) !important;
+    background-color: rgba(24, 36, 52, 0.55) !important;
+    color: var(--nh-silver-bright) !important;
+}
+
+[class*="lookOutlined_"]:hover {
+    border-color: var(--nh-silver-bright) !important;
+    background-color: rgba(46, 62, 82, 0.70) !important;
     color: #ffffff !important;
 }
 
+/* ALL Standard Unfilled Icons (Mic, Headphones, Gear, Toolbar, Channel Icons) -> Dark Slate-Grey */
 button svg,
 [role="button"] svg,
-[class*="button_"] svg {
-    color: var(--nh-silver) !important;
-    filter: drop-shadow(0 1px 2px rgba(5, 15, 30, 0.85));
+[class*="button_"] svg,
+[class*="icon_"] {
+    color: var(--nh-slate-dark) !important;
+    filter: drop-shadow(0 0 2px rgba(235, 243, 255, 0.70));
+    transition:
+        color 0.2s ease,
+        filter 0.2s ease;
 }
 
 button:hover svg,
 [role="button"]:hover svg,
-[class*="button_"]:hover svg {
-    color: #ffffff !important;
+[class*="button_"]:hover svg,
+[class*="icon_"]:hover {
+    color: #0f1722 !important;
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.95));
+}
+
+button:has(svg):active,
+[role="button"]:has(svg):active {
+    transform: scale(0.97);
 }
 
 /* =====================================
-   SELECTED CHANNEL & SCROLLBARS
+   GLOBAL SLATE-GREY ACCENTS & TEXT
 ===================================== */
 
+:root {
+    --brand-experiment: #364961 !important;
+    --brand-experiment-560: #465e7d !important;
+    --brand-experiment-600: #29384a !important;
+}
+
 [class*="modeSelected_"] [class*="link_"] {
-    background-color: rgba(255, 255, 255, 0.18) !important;
-    border-left: 3px solid #ffffff;
+    background-color: rgba(30, 42, 58, 0.50) !important;
+    border-left: 3px solid var(--nh-silver-bright);
 }
 
 .markup {
-    color: #ffffff !important;
+    color: var(--nh-text);
 }
 
 ::selection {
-    background: #3a8a62;
+    background: #364961;
     color: #ffffff;
 }
 
 * {
-    scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
+    scrollbar-color: #2b3a4d transparent;
 }
+
+/* =====================================
+   ROUNDED CORNERS
+===================================== */
 
 [class*="sidebar_"],
 [class*="chatContent_"],

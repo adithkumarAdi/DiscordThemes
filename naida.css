@@ -1,8 +1,8 @@
 /**
  * @name Nahida Dendro Sky
  * @author Niksith
- * @description Sky-blue, dark slate-grey, and silver Nahida theme with 80% transparent glass panels
- * @version 1.3.0
+ * @description Sky-blue, dark slate-grey, and silver Nahida theme with transparent glass panels & call grid
+ * @version 1.4.0
  */
 
 @import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap");
@@ -15,12 +15,11 @@
 .theme-dark {
     --nh-wallpaper: url("https://cdn.discordapp.com/attachments/1349799039180210259/1579503946819571763/wallhaven-vp3qkl_1920x1200.png?ex=6b18132e&is=6b16c1ae&hm=76063b142031372ceda19866fe1a71d30ed7fc5e94fd49abfd954616efbc5638&");
 
-    /* Darker Slate-Grey shades sampled from the wallpaper shadows */
     --nh-slate-dark: #1e2936;
     --nh-slate-mid: #2b3a4d;
     --nh-slate-btn: rgba(34, 46, 62, 0.90);
     --nh-slate-btn-hover: rgba(46, 62, 82, 0.96);
-    
+
     --nh-silver: #dce3f0;
     --nh-silver-bright: #f2f6fc;
     --nh-grey-border: rgba(185, 200, 222, 0.45);
@@ -70,6 +69,7 @@ body {
     background-attachment: fixed !important;
 }
 
+/* Make main wrappers AND full-screen Voice/Video Call containers transparent */
 #app-mount,
 [class*="appMount_"],
 [class*="app_"],
@@ -80,8 +80,17 @@ body {
 [class*="base_"],
 [class*="callContainer_"],
 [class*="wrapper_"][class*="minimum_"],
-[class*="root_"][class*="idle_"] {
+[class*="wrapper_"][class*="normal_"],
+[class*="root_"][class*="idle_"],
+[class*="root_"][class*="video_"],
+[class*="videoGridWrapper_"],
+[class*="videoGrid_"],
+[class*="gradientContainer_"],
+[class*="headerWrapper_"],
+[class*="bottomControls_"],
+[class*="topControls_"] {
     background: transparent !important;
+    background-image: none !important;
 }
 
 /* =====================================
@@ -162,13 +171,10 @@ body {
 [class*="userPopout_"],
 [class*="userProfileModalInner_"] {
     background: rgba(18, 28, 42, 0.78) !important;
-
     backdrop-filter: blur(20px) saturate(160%) !important;
     -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
-
     border: 1px solid var(--nh-grey-border) !important;
     border-radius: 16px !important;
-
     box-shadow:
         0 8px 30px rgba(8, 20, 36, 0.45),
         0 0 16px rgba(197, 206, 240, 0.24) !important;
@@ -188,7 +194,6 @@ body {
    UNIFIED DARK SLATE-GREY BUTTONS & ICONS
 ===================================== */
 
-/* Primary Brand/Action Buttons */
 [class*="lookFilled_"][class*="colorBrand_"],
 [class*="lookFilled_"][class*="colorGreen_"] {
     background-color: var(--nh-slate-btn) !important;
@@ -205,7 +210,6 @@ body {
     box-shadow: 0 0 12px var(--nh-grey-glow) !important;
 }
 
-/* Bottom-Left Voice Pills & Call Controls -> Dark Wallpaper Slate-Grey */
 [class*="lookFilled_"][class*="colorPrimary_"],
 [class*="actionButtons_"] button,
 [class*="button_"][class*="colorPrimary_"],
@@ -232,7 +236,6 @@ body {
     box-shadow: 0 0 10px var(--nh-grey-glow) !important;
 }
 
-/* Icons Inside Filled Voice & Action Buttons -> Crisp Light Silver-White for Contrast */
 [class*="actionButtons_"] button svg,
 [class*="lookFilled_"] svg,
 [class*="centerButton_"] svg,
@@ -251,7 +254,6 @@ body {
     filter: drop-shadow(0 0 4px rgba(242, 246, 252, 0.65));
 }
 
-/* Disconnect / Leave Call Red Button */
 [class*="colorRed_"],
 [class*="disconnect_"] {
     background-color: #b83535 !important;
@@ -264,7 +266,6 @@ body {
     color: #ffffff !important;
 }
 
-/* Outlined Buttons */
 [class*="lookOutlined_"] {
     border-color: var(--nh-grey-border) !important;
     background-color: rgba(24, 36, 52, 0.55) !important;
@@ -277,7 +278,6 @@ body {
     color: #ffffff !important;
 }
 
-/* ALL Standard Unfilled Icons (Mic, Headphones, Gear, Toolbar, Channel Icons) -> Dark Slate-Grey */
 button svg,
 [role="button"] svg,
 [class*="button_"] svg,
@@ -303,18 +303,15 @@ button:has(svg):active,
 }
 
 /* =====================================
-   GLOBAL SLATE-GREY ACCENTS & TEXT
+   SELECTED CHANNEL (CLEAN PILL, NO WHITE LINE)
 ===================================== */
 
-:root {
-    --brand-experiment: #364961 !important;
-    --brand-experiment-560: #465e7d !important;
-    --brand-experiment-600: #29384a !important;
-}
-
-[class*="modeSelected_"] [class*="link_"] {
-    background-color: rgba(30, 42, 58, 0.50) !important;
-    border-left: 3px solid var(--nh-silver-bright);
+[class*="modeSelected_"] [class*="link_"],
+[class*="selected_"][class*="channel_"] {
+    background-color: rgba(30, 42, 58, 0.55) !important;
+    border: none !important;
+    border-left: none !important;
+    border-radius: 8px !important;
 }
 
 .markup {

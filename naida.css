@@ -1,56 +1,47 @@
 /**
- * @name Nahida Dendro Sky (Light Frosted Edition)
- * @author Niksith (Light Mod)
- * @description Bright sky-blue, frosted white glass, and sage-emerald Nahida theme
- * @version 2.0.0
+ * @name Nahida Dendro Sky (Clear Dark Mode)
+ * @author Niksith
+ * @description Bright sky-blue and sage-emerald Nahida theme tuned for Discord Dark Mode
+ * @version 2.1.0
  */
 
 @import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap");
 
 /* =====================================
-   NAHIDA LIGHT FROST & SAGE PALETTE
+   PALETTE & VARIABLES
 ===================================== */
 
 :root,
-.theme-light,
 .theme-dark {
-    /* Replace this URL with any bright/pastel anime wallpaper */
-    --nh-wallpaper: url("https://cdn.discordapp.com/attachments/1349799039180210259/1579503946819571763/wallhaven-vp3qkl_1920x1200.png?ex=6b18132e&is=6b16c1ae&hm=76063b142031372ceda19866fe1a71d30ed7fc5e94fd49abfd954616efbc5638&");
+    /* IMPORTANT: Paste a permanent image link here (Wallhaven, Imgur, GitHub, etc. — avoid discordapp.com links as they expire) */
+    --nh-wallpaper: url("https://w.wallhaven.cc/full/vp/wallhaven-vp3qkl.png");
 
-    --nh-frost-light: rgba(255, 255, 255, 0.62);
-    --nh-frost-medium: rgba(244, 249, 255, 0.72);
-    --nh-frost-high: rgba(255, 255, 255, 0.85);
-    --nh-border: rgba(255, 255, 255, 0.85);
-    --nh-glow: rgba(135, 195, 245, 0.45);
-    
+    --nh-silver: #e6eefc;
+    --nh-silver-bright: #ffffff;
+    --nh-grey-border: rgba(255, 255, 255, 0.35);
+    --nh-grey-glow: rgba(220, 235, 255, 0.35);
     --nh-sage: rgba(58, 138, 98, 0.90);
-    --nh-sage-hover: rgba(46, 118, 82, 0.98);
-    
-    --nh-text-main: #13263a;
-    --nh-text-muted: #3b5570;
-    --nh-icon-color: #233d57;
+    --nh-sage-hover: rgba(72, 160, 116, 0.98);
+    --nh-text: #ffffff;
 
-    /* Bright Frosted Glass Variables */
-    --background-primary: rgba(255, 255, 255, 0.58);
-    --background-secondary: rgba(244, 249, 255, 0.68);
-    --background-secondary-alt: rgba(235, 244, 255, 0.76);
-    --background-tertiary: rgba(230, 241, 252, 0.72);
+    /* Ultra-light tint (12% - 22% opacity) so the bright wallpaper shows clearly */
+    --background-primary: transparent;
+    --background-secondary: rgba(15, 30, 50, 0.22);
+    --background-secondary-alt: rgba(15, 30, 50, 0.28);
+    --background-tertiary: rgba(10, 22, 38, 0.25);
 
-    --background-base-lowest: rgba(255, 255, 255, 0.58);
-    --background-base-lower: rgba(255, 255, 255, 0.62);
-    --background-base-low: rgba(244, 249, 255, 0.68);
-    --background-base: rgba(244, 249, 255, 0.68);
-    --background-surface-high: rgba(255, 255, 255, 0.80);
-    --background-surface-higher: rgba(255, 255, 255, 0.88);
-    --channeltextarea-background: rgba(255, 255, 255, 0.78);
+    --background-base-lowest: transparent;
+    --background-base-lower: transparent;
+    --background-base-low: rgba(15, 30, 50, 0.22);
+    --background-base: rgba(15, 30, 50, 0.22);
+    --background-surface-high: rgba(15, 30, 50, 0.30);
+    --background-surface-higher: rgba(15, 30, 50, 0.38);
+    --channeltextarea-background: rgba(15, 30, 50, 0.45);
 
-    --text-normal: #13263a;
-    --text-muted: #3b5570;
-    --header-primary: #0d1d2e;
-    --header-secondary: #2b445e;
-    --interactive-normal: #233d57;
-    --interactive-hover: #0d1d2e;
-    --interactive-active: #0d1d2e;
+    --text-normal: #ffffff;
+    --text-muted: #e6eefc;
+    --header-primary: #ffffff;
+    --header-secondary: #eef4ff;
 
     --brand-experiment: #3a8a62 !important;
     --brand-experiment-560: #4ca377 !important;
@@ -58,7 +49,7 @@
 }
 
 /* =====================================
-   WALLPAPER
+   WALLPAPER (NO STACKED OVERLAYS)
 ===================================== */
 
 html,
@@ -69,7 +60,7 @@ body {
 }
 
 body {
-    background-color: #cde6fa !important;
+    background-color: #7cc0f5 !important;
     background-image: var(--nh-wallpaper) !important;
     background-size: cover !important;
     background-position: right center !important;
@@ -77,6 +68,7 @@ body {
     background-attachment: fixed !important;
 }
 
+/* Strip backgrounds from wrapper layers so they don't stack and hide the wallpaper */
 #app-mount,
 [class*="appMount_"],
 [class*="app_"],
@@ -85,6 +77,8 @@ body {
 [class*="layer_"],
 [class*="container_"],
 [class*="base_"],
+[class*="content_"],
+[class*="chat_"],
 [class*="callContainer_"],
 [class*="wrapper_"][class*="minimum_"],
 [class*="root_"][class*="idle_"] {
@@ -92,39 +86,31 @@ body {
 }
 
 /* =====================================
-   LIGHT FROSTED GLASS PANELS
+   SINGLE-LAYER GLASS PANELS
 ===================================== */
 
+/* Sidebars & Member List: 22% subtle tint so white text stays readable */
 [class*="sidebar_"],
 [class*="members_"],
 [class*="privateChannels_"],
-[class*="scroller_"] {
-    background: var(--nh-frost-medium) !important;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}
-
-[class*="chatContent_"] {
-    background: var(--nh-frost-light) !important;
-}
-
-[class*="chat_"],
-[class*="content_"],
 [class*="guilds_"],
 [class*="panels_"],
 [class*="title_"] {
-    background: rgba(240, 247, 255, 0.65) !important;
+    background: rgba(12, 26, 44, 0.22) !important;
 }
 
-/* Message Input Box */
-[class*="scrollableContainer_"] {
-    background: var(--nh-frost-high) !important;
-    border: 1px solid var(--nh-border) !important;
-    box-shadow: 0 2px 10px rgba(30, 70, 110, 0.08);
+/* Inner scrollers stay 100% transparent so they don't double-tint the sidebars */
+[class*="scroller_"] {
+    background: transparent !important;
+}
+
+/* Main Chat Area: Very light 12% tint so your bright wallpaper shines through */
+[class*="chatContent_"] {
+    background: rgba(12, 26, 44, 0.12) !important;
 }
 
 /* =====================================
-   CRISP DARK TEXT READABILITY
+   CRISP WHITE TEXT OVER BRIGHT WALLPAPER
 ===================================== */
 
 [class*="messageContent_"],
@@ -133,18 +119,19 @@ body {
 [class*="name_"],
 [class*="title_"],
 [class*="membersGroup_"] {
-    color: var(--nh-text-main) !important;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.75);
+    color: #ffffff !important;
+    text-shadow: 0 1px 4px rgba(5, 15, 30, 0.90), 0 0 2px rgba(5, 15, 30, 0.75);
 }
 
 [class*="timestamp_"],
 [class*="subtext_"],
 [class*="activityText_"] {
-    color: var(--nh-text-muted) !important;
+    color: #eef4ff !important;
+    text-shadow: 0 1px 3px rgba(5, 15, 30, 0.85);
 }
 
 /* =====================================
-   LIGHT SKY-MIST MESSAGE HIGHLIGHTS
+   MESSAGE HOVER & HIGHLIGHTS
 ===================================== */
 
 [class*="messageListItem_"] {
@@ -154,71 +141,49 @@ body {
 
 [class*="message_"] {
     border-radius: 10px !important;
-    transition:
-        background-color 0.2s ease,
-        box-shadow 0.2s ease;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 [class*="message_"]:hover {
-    background-color: rgba(255, 255, 255, 0.65) !important;
-    box-shadow:
-        inset 3px 0 0 var(--nh-sage),
-        0 2px 10px rgba(35, 85, 130, 0.10);
+    background-color: rgba(15, 32, 54, 0.32) !important;
+    box-shadow: inset 3px 0 0 rgba(255, 255, 255, 0.90);
 }
 
 [class*="message_"][data-is-self="true"] {
-    background-color: rgba(225, 242, 255, 0.55) !important;
+    background-color: rgba(255, 255, 255, 0.10) !important;
 }
 
 /* =====================================
-   PROFILE GLASSMORPHISM (BRIGHT FROST)
+   PROFILE POPOUT GLASSMORPHISM
 ===================================== */
 
 [class*="userPopoutOuter_"],
 [class*="userPopout_"],
 [class*="userProfileModalInner_"] {
-    background: rgba(248, 252, 255, 0.86) !important;
+    background: rgba(14, 30, 52, 0.78) !important;
     backdrop-filter: blur(20px) saturate(160%) !important;
     -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
-    border: 1px solid #ffffff !important;
+    border: 1px solid var(--nh-grey-border) !important;
     border-radius: 16px !important;
-    box-shadow:
-        0 8px 30px rgba(30, 70, 115, 0.18),
-        0 0 16px var(--nh-glow) !important;
+    box-shadow: 0 8px 30px rgba(8, 20, 36, 0.45) !important;
 }
 
 [class*="userPopoutInner_"] {
-    background: rgba(255, 255, 255, 0.55) !important;
+    background: rgba(16, 36, 62, 0.35) !important;
     border-radius: 15px !important;
 }
 
 [class*="userProfileModalInner_"] [class*="overlayBackground_"],
 [class*="userProfileModalInner_"] [class*="section_"] {
-    background-color: rgba(255, 255, 255, 0.65) !important;
+    background-color: rgba(16, 36, 62, 0.40) !important;
 }
 
 /* =====================================
-   UNIFIED BUTTONS & VOICE CONTROLS
+   SAGE BUTTONS & VOICE CONTROLS
 ===================================== */
 
-/* Primary Brand/Action Buttons (Sage Emerald) */
 [class*="lookFilled_"][class*="colorBrand_"],
-[class*="lookFilled_"][class*="colorGreen_"] {
-    background-color: var(--nh-sage) !important;
-    border: 1px solid rgba(255, 255, 255, 0.65) !important;
-    color: #ffffff !important;
-    transition:
-        background-color 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
-[class*="lookFilled_"][class*="colorBrand_"]:hover,
-[class*="lookFilled_"][class*="colorGreen_"]:hover {
-    background-color: var(--nh-sage-hover) !important;
-    box-shadow: 0 2px 12px rgba(58, 138, 98, 0.35) !important;
-}
-
-/* Voice Pills & Call Controls */
+[class*="lookFilled_"][class*="colorGreen_"],
 [class*="lookFilled_"][class*="colorPrimary_"],
 [class*="actionButtons_"] button,
 [class*="button_"][class*="colorPrimary_"],
@@ -226,14 +191,13 @@ body {
 [class*="controlButton_"] > button,
 [class*="buttonSection_"] button {
     background-color: var(--nh-sage) !important;
-    border: 1px solid rgba(255, 255, 255, 0.65) !important;
+    border: 1px solid var(--nh-grey-border) !important;
     color: #ffffff !important;
-    transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+[class*="lookFilled_"][class*="colorBrand_"]:hover,
+[class*="lookFilled_"][class*="colorGreen_"]:hover,
 [class*="lookFilled_"][class*="colorPrimary_"]:hover,
 [class*="actionButtons_"] button:hover,
 [class*="button_"][class*="colorPrimary_"]:hover,
@@ -242,24 +206,21 @@ body {
 [class*="buttonSection_"] button:hover {
     background-color: var(--nh-sage-hover) !important;
     border-color: #ffffff !important;
-    box-shadow: 0 2px 10px rgba(58, 138, 98, 0.35) !important;
+    box-shadow: 0 0 10px var(--nh-grey-glow) !important;
 }
 
-/* Icons Inside Filled & Voice Buttons -> Crisp White */
 [class*="actionButtons_"] button svg,
 [class*="lookFilled_"] svg,
 [class*="centerButton_"] svg,
 [class*="controlButton_"] button svg,
 [class*="buttonSection_"] button svg {
     color: #ffffff !important;
-    filter: none !important;
 }
 
-/* Disconnect / Leave Call Red Button */
 [class*="colorRed_"],
 [class*="disconnect_"] {
-    background-color: #d94343 !important;
-    border: 1px solid rgba(255, 255, 255, 0.65) !important;
+    background-color: #c93b3b !important;
+    border: 1px solid rgba(255, 180, 180, 0.45) !important;
     color: #ffffff !important;
 }
 
@@ -268,39 +229,23 @@ body {
     color: #ffffff !important;
 }
 
-/* Outlined Buttons */
 [class*="lookOutlined_"] {
-    border-color: rgba(35, 61, 87, 0.35) !important;
-    background-color: rgba(255, 255, 255, 0.65) !important;
-    color: var(--nh-text-main) !important;
+    border-color: var(--nh-grey-border) !important;
+    background-color: rgba(12, 28, 50, 0.35) !important;
+    color: #ffffff !important;
 }
 
-[class*="lookOutlined_"]:hover {
-    border-color: var(--nh-sage) !important;
-    background-color: rgba(255, 255, 255, 0.90) !important;
-    color: #0d1d2e !important;
-}
-
-/* Standard Unfilled Icon Buttons (Deep Slate Icons for Light Background) */
 button svg,
 [role="button"] svg,
 [class*="button_"] svg {
-    color: var(--nh-icon-color) !important;
-    filter: none !important;
-    transition:
-        color 0.2s ease,
-        transform 0.2s ease;
+    color: var(--nh-silver) !important;
+    filter: drop-shadow(0 1px 2px rgba(5, 15, 30, 0.85));
 }
 
 button:hover svg,
 [role="button"]:hover svg,
 [class*="button_"]:hover svg {
-    color: var(--nh-sage-hover) !important;
-}
-
-button:has(svg):active,
-[role="button"]:has(svg):active {
-    transform: scale(0.97);
+    color: #ffffff !important;
 }
 
 /* =====================================
@@ -308,13 +253,12 @@ button:has(svg):active,
 ===================================== */
 
 [class*="modeSelected_"] [class*="link_"] {
-    background-color: rgba(255, 255, 255, 0.85) !important;
-    border-left: 3px solid var(--nh-sage);
-    box-shadow: 0 2px 8px rgba(30, 70, 110, 0.08);
+    background-color: rgba(255, 255, 255, 0.18) !important;
+    border-left: 3px solid #ffffff;
 }
 
 .markup {
-    color: var(--nh-text-main) !important;
+    color: #ffffff !important;
 }
 
 ::selection {
@@ -323,16 +267,11 @@ button:has(svg):active,
 }
 
 * {
-    scrollbar-color: rgba(59, 85, 112, 0.45) transparent;
+    scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
 }
-
-/* =====================================
-   ROUNDED CORNERS
-===================================== */
 
 [class*="sidebar_"],
 [class*="chatContent_"],
 [class*="members_"] {
     border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.65);
 }
